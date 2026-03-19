@@ -1,0 +1,211 @@
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body { 
+      background: #f8fafc; 
+      color: #0f172a; 
+      line-height: 1.5; 
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .container { 
+      max-width: 480px; 
+      margin: 0 auto; 
+      padding: 0 1.5rem; 
+      width: 100%;
+    }
+
+    /* navbar */
+    .navbar {
+      background: #ffffffdd;
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #334155;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+      background: white;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+      border: none;
+      box-shadow: 0 4px 12px #2563eb40;
+      width: 100%;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      border: 1px solid #2563eb;
+      color: #2563eb;
+      background: transparent;
+    }
+
+    /* sign-in card */
+    .signin-card {
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2.5rem;
+      margin: 3rem 0;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+      border: 1px solid #e2e8f0;
+    }
+    .signin-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .signin-header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .signin-header p {
+      color: #64748b;
+      margin-top: 0.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #334155;
+    }
+    input {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 60px;
+      font-size: 1rem;
+      background: #fafdff;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px #2563eb20;
+    }
+
+    .form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .remember input {
+      width: auto;
+      accent-color: #2563eb;
+    }
+    .forgot-link {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .signup-prompt {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e2e8f0;
+    }
+    .signup-prompt p {
+      color: #475569;
+    }
+    .signup-prompt a {
+      color: #2563eb;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .signup-prompt a:hover {
+      text-decoration: underline;
+    }
+
+    /* footer */
+    .footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 2.5rem 0;
+      margin-top: auto;
+      border-radius: 3rem 3rem 0 0;
+    }
+    .footer .container {
+      max-width: 1280px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .footer-links a {
+      color: #f1f5f9;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-links a:hover {
+      color: #a5b4fc;
+    }
+
+    @media (max-width: 640px) {
+      .nav-container { flex-direction: column; gap: 0.8rem; }
+      .nav-links { gap: 1rem; }
+      .signin-card { padding: 2rem; }
+    }

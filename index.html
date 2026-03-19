@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LevonalApps · safe app discovery</title>
+  <!-- Font Awesome & Google Font -->
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="index.css">
+  <link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAaZJREFUWEftlrFNw0AARZ9NEAXNAEgMgQo6CmiYADEBYQJgAjYImAA6RogJYAPKdHQCYAI6oEICkSjk7G9Jjs/JiR2nSPGVfOe77/+9+3+48T81/jdJTAHcBYC1Z4a01iQiIrXWPq31Nuf8yVr7nHM+z/NjrfWeUvrCGM97rbXfKaXHWuuHECLnPJVSPmitJcbYAPiHm5bWGgBSSgDwAgA5ZwB4A4BzTgDwAQCU0h0R7QHAWjtYa08AEEJYAHDOYYx5J6JjjPGdUjoCwBjjY4zxaK0dY4znWmuPMQYAfoyIiMgY4wFgrbUjIi8iulFKt1rrJ2vtA8ZYm1L6iTG+YIxPKSUA8I8x5hUA1tprrTUR+Rjjg1K6Oee8s9Y+5ZxvAOCcF0R0A4B1zvmJUnqY5/kHAHxrfQCAiL4opcd5nl8B4BhjXGOMZ4wxtNYeY4wPAHDOuVhrhzHmhYheKKW3Oec7a+0tAJzzcoyxb4zxbq31nPOFiF6J6I0x3gPAWvsEABH9EkK85Zx7jPFqrfWY84mIXjDGp5zzPWPMxxj7GGM/xhhwzr2U0qOU7o0xPgDgnH0i8tZaY4yHmPMREW3H2P8N/wFp7ZZB5ZQe5AAAAABJRU5ErkJggg==">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+ 
+</head>
+<body>
+  <!-- navbar -->
+  <div class="navbar">
+    <div class="container nav-container">
+      <span class="logo">LevonalApps</span>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html">Apps</a>
+        <a href="upload.html">Upload</a>
+        <a href="developer.html">Developer</a>
+        <a href="admin.html">Admin</a>
+        <a href="sign-in.html" class="btn btn-primary">Sign in</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- hero (short, downloader focused) -->
+    <section style="padding: 2rem 0 0;">
+      <h1 style="font-size: 2.8rem; font-weight: 800; line-height: 1.2;">Discover <span style="color:#2563eb;">safe & open</span> apps</h1>
+      <p style="font-size: 1.2rem; color: #475569; margin: 1rem 0 2rem; max-width: 550px;">Let's get to discover the most amazing apps online with no virus, no malware simply no pirated content</p>
+    </section>
+
+    <!-- news / latest updates -->
+    <div class="news-ticker">
+      <i class="fas fa-newspaper"></i>
+      <span><strong>📰 latest:</strong> 8 new apps this week · security scanner now live · GPL license verified</span>
+    </div>
+
+    <!-- LATEST UPLOADS section (new) -->
+    <section>
+      <h2 class="section-title"><i class="fas fa-clock"></i> Latest Uploads</h2>
+      <div class="app-grid">
+        <!-- card with new badge -->
+        <div class="app-card" data-security="99">
+          <span class="new-badge">NEW</span>
+          <i class="fas fa-feather app-icon"></i>
+          <div class="app-name">
+            <span>Sketchify</span>
+            <span class="security-badge">99% safe</span>
+          </div>
+          <p class="app-desc">Lightweight vector drawing tool. MIT license, just uploaded.</p>
+          <div class="download-row">
+            <span><i class="fas fa-download"></i> 243</span>
+            <button class="download-btn" onclick="handleDownload(this, 99)">Download</button>
+          </div>
+        </div>
+        <div class="app-card" data-security="96">
+          <span class="new-badge">NEW</span>
+          <i class="fas fa-calculator app-icon"></i>
+          <div class="app-name">
+            <span>Numi</span>
+            <span class="security-badge">96% safe</span>
+          </div>
+          <p class="app-desc">Natural language calculator. Open source, Apache 2.0.</p>
+          <div class="download-row">
+            <span><i class="fas fa-download"></i> 89</span>
+            <button class="download-btn" onclick="handleDownload(this, 96)">Download</button>
+          </div>
+        </div>
+        <div class="app-card" data-security="82">
+          <span class="new-badge">NEW</span>
+          <i class="fas fa-music app-icon"></i>
+          <div class="app-name">
+            <span>Harmony</span>
+            <span class="security-badge">82% safe</span>
+          </div>
+          <p class="app-desc">Offline music organizer. Indie dev, GPLv3.</p>
+          <div class="download-row">
+            <span><i class="fas fa-download"></i> 412</span>
+            <button class="download-btn" onclick="handleDownload(this, 82)">Download</button>
+          </div>
+        </div>
+        <div class="app-card" data-security="91">
+          <span class="new-badge">NEW</span>
+          <i class="fas fa-tasks app-icon"></i>
+          <div class="app-name">
+            <span>Planify</span>
+            <span class="security-badge">91% safe</span>
+          </div>
+          <p class="app-desc">To-do with sync. Developer submitted, clean.</p>
+          <div class="download-row">
+            <span><i class="fas fa-download"></i> 177</span>
+            <button class="download-btn" onclick="handleDownload(this, 91)">Download</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOST DOWNLOADED (all time) -->
+    <section>
+      <h2 class="section-title"><i class="fas fa-trophy"></i> Most Downloaded</h2>
+      <div class="app-grid">
+        <div class="app-card" data-security="100">
+          <i class="fas fa-pen-fancy app-icon"></i>
+          <div class="app-name">
+            <span>Noted</span>
+            <span class="security-badge">99% safe</span>
+          </div>
+          <p class="app-desc">Markdown notes. 10k+ downloads.</p>
+          <div class="download-row">
+            <span><i class="fas fa-download"></i> 10.2k</span>
+            <button class="download-btn" onclick="handleDownload(this, 100)">Download</button>
+          </div>
+        </div>
+        <div class="app-card" data-security="98">
+          <i class="fas fa-cube app-icon"></i>
+          <div class="app-name">
+            <span>OmniCalc</span>
+            <span class="security-badge">98% safe</span>
+          </div>
+          <p class="app-desc">Graphing calculator. 8.4k downloads.</p>
+          <div class="download-row">
+            <span><i class="fas fa-download"></i> 8.4k</span>
+            <button class="download-btn" onclick="handleDownload(this, 98)">Download</button>
+          </div>
+        </div>
+        <div class="app-card" data-security="87">
+          <i class="fas fa-rocket app-icon"></i>
+          <div class="app-name">
+            <span>LaunchPad</span>
+            <span class="security-badge">87% safe</span>
+          </div>
+          <p class="app-desc">App manager. 5.3k downloads.</p>
+          <div class="download-row">
+            <span><i class="fas fa-download"></i> 5.3k</span>
+            <button class="download-btn" onclick="handleDownload(this, 87)">Download</button>
+          </div>
+        </div>
+        <div class="app-card" data-security="64">
+          <i class="fas fa-gamepad app-icon"></i>
+          <div class="app-name">
+            <span>PixelDungeon</span>
+            <span class="security-badge warn">64% safe</span>
+          </div>
+          <p class="app-desc">Roguelike. trending this month.</p>
+          <div class="download-row">
+            <span><i class="fas fa-download"></i> 4.2k</span>
+            <button class="download-btn" onclick="handleDownload(this, 64)">Download</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRENDING THIS WEEK (separate) -->
+    <section>
+      <h2 class="section-title"><i class="fas fa-fire"></i> Trending This Week</h2>
+      <div class="app-grid">
+        <div class="app-card" data-security="88">
+          <i class="fas fa-cloud-sun app-icon"></i>
+          <div class="app-name">
+            <span>Weather Lite</span>
+            <span class="security-badge">88% safe</span>
+          </div>
+          <p class="app-desc">Open‑source weather. +230% downloads.</p>
+          <div class="download-row">
+            <span><i class="fas fa-download"></i> 1.8k</span>
+            <button class="download-btn" onclick="handleDownload(this, 88)">Download</button>
+          </div>
+        </div>
+        <div class="app-card" data-security="95">
+          <i class="fas fa-video app-icon"></i>
+          <div class="app-name">
+            <span>CutClip</span>
+            <span class="security-badge">95% safe</span>
+          </div>
+          <p class="app-desc">Video trimmer (GPL). trending #2.</p>
+          <div class="download-row">
+            <span><i class="fas fa-download"></i> 2.2k</span>
+            <button class="download-btn" onclick="handleDownload(this, 95)">Download</button>
+          </div>
+        </div>
+        <div class="app-card" data-security="90">
+          <i class="fas fa-brain app-icon"></i>
+          <div class="app-name">
+            <span>MindFlow</span>
+            <span class="security-badge">90% safe</span>
+          </div>
+          <p class="app-desc">Mindfulness (Apache 2).</p>
+          <div class="download-row">
+            <span><i class="fas fa-download"></i> 1.2k</span>
+            <button class="download-btn" onclick="handleDownload(this, 90)">Download</button>
+          </div>
+        </div>
+        <div class="app-card" data-security="81">
+          <i class="fas fa-dumbbell app-icon"></i>
+          <div class="app-name">
+            <span>FitTrack</span>
+            <span class="security-badge">81% safe</span>
+          </div>
+          <p class="app-desc">Workout logger. rising.</p>
+          <div class="download-row">
+            <span><i class="fas fa-download"></i> 0.9k</span>
+            <button class="download-btn" onclick="handleDownload(this, 81)">Download</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- quick legal links -->
+    <section style="margin: 3rem 0;">
+      <h2 class="section-title"><i class="fas fa-scale-balanced"></i> Legal & Policies</h2><br>
+      <p style = "text-align: center"><i class="fas fa-download"></i> All apps uploaded to Levonal are reviewed before publication.
+We do not automatically publish user-submitted software.<br>
+</p><br>
+      <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+        <a href="terms.html">terms of service</a> <span>·</span>
+        <a href="developer-agreement.html">developer agreement</a> <span>·</span>
+        <a href="privacy.html">privacy policy</a> <span>·</span>
+        <a href="takedown.html">DMCA takedown</a> <span>·</span>
+        <a href="upload.html">upload guidelines</a> <span>.</span>
+        <a href="donation.html">Donations</a> 
+      </div>
+    </section>
+  </main>
+
+<div class="footer">
+  <div class="container">
+    <!-- subscription form as above -->
+    <!-- social & contact row -->
+    <p style="font-size:0.85rem; margin-top:1rem; color:#64748b;">Please do not hesitate to contact us on our social media platform <br> Either for uploading, donations, complaints, advices, supprts, simply anything you could have, The Levonal appreciates it highly <br><strong>Thanks you!!</strong>We will answer in 2-3 business days</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; margin: 2rem 0;">
+      <a href="https://facebook.com/Levonalapps" target="_blank" style="color:white; text-decoration:none;">
+        <i class="fab fa-facebook"></i> Levonal apps
+      </a>
+      <a href="https://instagram.com/Levonal_Apps325" target="_blank" style="color:white; text-decoration:none;">
+        <i class="fab fa-instagram"></i> Levonal_Apps325
+      </a>
+      <a href="https://wa.me/26663056967" target="_blank" style="color:white; text-decoration:none;">
+        <i class="fab fa-whatsapp"></i> +266 63056967
+      </a>
+      <a href="tel:+26663086459" style="color:white; text-decoration:none;">
+        <i class="fas fa-phone"></i> +266 63086459
+      </a>
+      <a href="mailto:levonalapps@yahoo.com" style="color:white; text-decoration:none;">
+        <i class="fas fa-envelope"></i> levonalapps@yahoo.com
+      </a>
+    </div>
+    <!-- existing footer links -->
+  </div>
+</div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="terms.html">Terms of use</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="developer-agreement.html">Developer Agreement</a>
+        <a href="takedown.html">Takedown</a>
+        <a href="admin.html">Admin</a>
+        <a href="donation.html">Donate</a> 
+      </div>
+      <p style="text-align: center; margin-top: 2rem;">© 2026 Levonal – distribution platform for open & approved apps. No pirated content.</p>
+    </div>
+  </footer>
+
+  <!-- security modal (same) -->
+  <div class="modal" id="securityModal">
+    <div class="modal-content">
+      <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #eab308;"></i>
+      <h3 style="margin: 1rem 0;">security check</h3>
+      <p id="modalMessage">This app has a low security rating (64%).</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal(false)">cancel</button>
+        <button class="btn btn-primary" onclick="closeModal(true)">continue anyway</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- floating badge -->
+  <div style="position: fixed; bottom: 20px; right: 20px; background: #010309; color: rgb(234, 162, 162); padding: 0.6rem 1.2rem; border-radius: 60px; font-size: 0.8rem; box-shadow: 0 5px 20px black; z-index: 60;">
+    ⚖️ DMCA safe harbor
+  </div>
+  <script src = "modallogic.js"></script>
+</body>
+</html>

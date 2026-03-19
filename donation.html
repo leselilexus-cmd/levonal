@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Support Levonal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAaZJREFUWEftlrFNw0AARZ9NEAXNAEgMgQo6CmiYADEBYQJgAjYImAA6RogJYAPKdHQCYAI6oEICkSjk7G9Jjs/JiR2nSPGVfOe77/+9+3+48T81/jdJTAHcBYC1Z4a01iQiIrXWPq31Nuf8yVr7nHM+z/NjrfWeUvrCGM97rbXfKaXHWuuHECLnPJVSPmitJcbYAPiHm5bWGgBSSgDwAgA5ZwB4A4BzTgDwAQCU0h0R7QHAWjtYa08AEEJYAHDOYYx5J6JjjPGdUjoCwBjjY4zxaK0dY4znWmuPMQYAfoyIiMgY4wFgrbUjIi8iulFKt1rrJ2vtA8ZYm1L6iTG+YIxPKSUA8I8x5hUA1tprrTUR+Rjjg1K6Oee8s9Y+5ZxvAOCcF0R0A4B1zvmJUnqY5/kHAHxrfQCAiL4opcd5nl8B4BhjXGOMZ4wxtNYeY4wPAHDOuVhrhzHmhYheKKW3Oec7a+0tAJzzcoyxb4zxbq31nPOFiF6J6I0x3gPAWvsEABH9EkK85Zx7jPFqrfWY84mIXjDGp5zzPWPMxxj7GGM/xhhwzr2U0qOU7o0xPgDgnH0i8tZaY4yHmPMREW3H2P8N/wFp7ZZB5ZQe5AAAAABJRU5ErkJggg==">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#f8fafc;
+color:#0f172a;
+line-height:1.6;
+}
+
+.Container{
+max-width:900px;
+margin:auto;
+padding:40px 20px;
+}
+
+.container { max-width: 1400px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* navbar */
+    .navbar {
+      background: #ffffffdd; backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 50;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .nav-container {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 0.75rem 0;
+    }
+    .logo {
+      font-size: 1.8rem; font-weight: 700; background: linear-gradient(135deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; font-weight: 500; color: #334155; transition: color 0.2s; }
+    .nav-links a:hover { color: #2563eb; }
+
+    .btn {
+      display: inline-block; padding: 0.5rem 1.2rem; border-radius: 40px; font-weight: 600;
+      text-decoration: none; transition: all 0.2s; border: none; cursor: pointer;
+      background: white; color: #1e293b; border: 1px solid #cbd5e1;
+    }
+    .btn-primary { background: #2563eb; color: white; border: none; box-shadow: 0 4px 12px #2563eb40; }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); }
+    .btn-outline { border: 1px solid #2563eb; color: #2563eb; background: transparent; }
+
+header{
+text-align:center;
+margin-bottom:40px;
+}
+
+header h1{
+font-size:2.6rem;
+font-weight:700;
+margin-bottom:10px;
+}
+
+header p{
+color:#475569;
+font-size:1.1rem;
+}
+
+.card{
+background:white;
+border-radius:18px;
+padding:30px;
+box-shadow:0 15px 35px rgba(0,0,0,0.05);
+border:1px solid #e2e8f0;
+margin-bottom:30px;
+}
+
+.card h2{
+font-size:1.5rem;
+margin-bottom:15px;
+}
+
+.bank-info{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-top:15px;
+}
+
+.bank-item{
+background:#f1f5f9;
+padding:14px;
+border-radius:10px;
+font-size:0.95rem;
+}
+
+.bank-item i{
+color:#2563eb;
+margin-right:8px;
+}
+
+.form-group{
+margin-bottom:18px;
+}
+
+label{
+display:block;
+margin-bottom:6px;
+font-weight:500;
+}
+
+input{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid #cbd5e1;
+font-size:0.95rem;
+}
+
+input:focus{
+outline:none;
+border-color:#2563eb;
+}
+
+.checkbox{
+display:flex;
+gap:10px;
+align-items:flex-start;
+margin-bottom:20px;
+font-size:0.9rem;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+background:#2563eb;
+color:white;
+font-size:1rem;
+font-weight:600;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+#donationMessage{
+margin-top:15px;
+font-weight:500;
+text-align:center;
+}
+
+footer{
+text-align:center;
+margin-top:40px;
+color:#64748b;
+font-size:0.9rem;
+}
+
+@media(max-width:700px){
+
+.bank-info{
+grid-template-columns:1fr;
+}
+
+header h1{
+font-size:2rem;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+  <!-- navbar -->
+  <div class="navbar">
+    <div class="container nav-container">
+      <span class="logo">LevonalApps</span>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="upload.html">Upload</a>
+        <a href="developer.html">Developer</a>
+        <a href="admin.html">Admin</a>
+        <a href="sign-in.html" class="btn btn-primary">Sign in</a>
+      </div>
+    </div>
+  </div>
+
+<div class="Container">
+<header>
+<h1>Support Levonal ❤️</h1>
+<p>Your support helps us maintain the platform, improve security, and support independent developers.</p>
+</header>
+
+<div class="card">
+
+<h2>Bank Transfer Details</h2>
+
+<div class="bank-info">
+
+<div class="bank-item">
+<i class="fas fa-university"></i>
+<strong>Bank</strong><br>
+Standard Lesotho Bank
+</div>
+
+<div class="bank-item">
+<i class="fas fa-user"></i>
+<strong>Account Holder</strong><br>
+Levonal Foundation
+</div>
+
+<div class="bank-item">
+<i class="fas fa-credit-card"></i>
+<strong>Account Number</strong><br>
+9080010854136
+</div>
+
+<div class="bank-item">
+<i class="fas fa-tag"></i>
+<strong>Reference</strong><br>
+Levonal
+</div>
+
+<div class="bank-item">
+<i class="fas fa-coins"></i>
+<strong>Currency</strong><br>
+ZAR (Rand)
+</div>
+
+</div>
+
+<p style="margin-top:18px;color:#475569;">
+After sending your donation, please submit the proof below.  
+Our team will verify it within 1-2 business days.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Submit Donation Proof</h2>
+
+<form id="donationForm" enctype="multipart/form-data">
+
+<div class="form-group">
+<label>Full Name (optional)</label>
+<input type="text" id="donorName" placeholder="Your name or nickname">
+</div>
+
+<div class="form-group">
+<label>Donation Amount (ZAR)</label>
+<input type="number" step="0.01" id="amount" required placeholder="Example: 50.00">
+</div>
+
+<div class="form-group">
+<label>Proof of Payment</label>
+<input type="file" id="proof" accept=".pdf,.jpg,.jpeg,.png" required>
+</div>
+
+<div class="checkbox">
+<input type="checkbox" id="agreeDonate" required>
+<label>I confirm that I have completed the bank transfer and the information provided is correct.</label>
+</div>
+
+<button type="submit">Submit Donation</button>
+
+</form>
+
+<div id="donationMessage"></div>
+
+</div>
+<div class="footer">
+  <div class="container">
+    <!-- subscription form as above -->
+    <!-- social & contact row -->
+<p style="font-size:0.85rem; margin-top:1rem; color:#64748b;">Please do not hesitate to contact us on our social media platform <br> Either for uploading, donations, complaints, advices, supprts, simply anything you could have, The Levonal appreciates it highly <br><strong>Thanks you!!</strong>We will answer in 2-3 business days</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; margin: 2rem 0;">
+      <a href="https://facebook.com/Levonalapps" target="_blank" style="color:white; text-decoration:none;">
+        <i class="fab fa-facebook"></i> Levonal apps
+      </a>
+      <a href="https://instagram.com/Levonal_Apps325" target="_blank" style="color:white; text-decoration:none;">
+        <i class="fab fa-instagram"></i> Levonal_Apps325
+      </a>
+      <a href="https://wa.me/26663056967" target="_blank" style="color:white; text-decoration:none;">
+        <i class="fab fa-whatsapp"></i> +266 63056967
+      </a>
+      <a href="tel:+26663086459" style="color:white; text-decoration:none;">
+        <i class="fas fa-phone"></i> +266 63086459
+      </a>
+      <a href="mailto:levonalapps@yahoo.com" style="color:white; text-decoration:none;">
+        <i class="fas fa-envelope"></i> levonalapps@yahoo.com
+      </a>
+    </div>
+    <!-- existing footer links -->
+  </div>
+</div>
+
+<footer>
+Levonal © 2026 · Supporting developers and secure software distribution
+</footer>
+
+</div>
+
+<script>
+
+document.getElementById('donationForm').addEventListener('submit', async function(e){
+
+e.preventDefault();
+
+const formData = new FormData();
+
+formData.append('name', document.getElementById('donorName').value);
+formData.append('amount', document.getElementById('amount').value);
+formData.append('proof', document.getElementById('proof').files[0]);
+
+const res = await fetch('/api/donate', {
+method:'POST',
+body:formData,
+credentials:'include'
+});
+
+const data = await res.json();
+const msg = document.getElementById('donationMessage');
+
+if(res.ok){
+msg.style.color='#166534';
+msg.innerText='✅ Donation submitted successfully. Thank you for supporting Levonal!';
+document.getElementById('donationForm').reset();
+}else{
+msg.style.color='#991b1b';
+msg.innerText='❌ '+(data.error || 'Submission failed.');
+}
+
+});
+
+</script>
+
+</body>
+</html>

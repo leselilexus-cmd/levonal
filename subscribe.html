@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscribe</title>
+  <!-- Font Awesome & Google Font -->
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="subscribe.css">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAaZJREFUWEftlrFNw0AARZ9NEAXNAEgMgQo6CmiYADEBYQJgAjYImAA6RogJYAPKdHQCYAI6oEICkSjk7G9Jjs/JiR2nSPGVfOe77/+9+3+48T81/jdJTAHcBYC1Z4a01iQiIrXWPq31Nuf8yVr7nHM+z/NjrfWeUvrCGM97rbXfKaXHWuuHECLnPJVSPmitJcbYAPiHm5bWGgBSSgDwAgA5ZwB4A4BzTgDwAQCU0h0R7QHAWjtYa08AEEJYAHDOYYx5J6JjjPGdUjoCwBjjY4zxaK0dY4znWmuPMQYAfoyIiMgY4wFgrbUjIi8iulFKt1rrJ2vtA8ZYm1L6iTG+YIxPKSUA8I8x5hUA1tprrTUR+Rjjg1K6Oee8s9Y+5ZxvAOCcF0R0A4B1zvmJUnqY5/kHAHxrfQCAiL4opcd5nl8B4BhjXGOMZ4wxtNYeY4wPAHDOuVhrhzHmhYheKKW3Oec7a+0tAJzzcoyxb4zxbq31nPOFiF6J6I0x3gPAWvsEABH9EkK85Zx7jPFqrfWY84mIXjDGp5zzPWPMxxj7GGM/xhhwzr2U0qOU7o0xPgDgnH0i8tZaY4yHmPMREW3H2P8N/wFp7ZZB5ZQe5AAAAABJRU5ErkJggg==">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+ 
+</head>
+<body>
+  <!-- navbar -->
+  <div class="navbar">
+    <div class="container nav-container">
+      <span class="logo">LevonalApps</span>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html">Apps</a>
+        <a href="upload.html">Upload</a>
+        <a href="developer.html">Developer</a>
+        <a href="admin.html">Admin</a>
+        <a href="sign-in.html" class="btn btn-primary">Sign in</a>
+      </div>
+    </div>
+  </div>
+<!-- inside footer, before .footer-links -->
+<div style="text-align: center; margin-bottom: 2rem;">
+  <h4 style="color:white;">📬 Subscribe to our newsletter</h4>
+  <form id="subscribeForm" style="display: flex; max-width:400px; margin:1rem auto;">
+    <input type="email" id="subEmail" placeholder="your@email.com" required
+           style="flex:1; padding:0.7rem; border-radius:60px 0 0 60px; border:none;">
+    <button type="submit" class="btn btn-primary" style="border-radius:0 60px 60px 0; padding:0 1.5rem;">Subscribe</button>
+  </form>
+  <div id="subMessage" style="color:#a5b4fc; font-size:0.9rem;"></div>
+</div>
+
+<div class="footer">
+  <div class="container">
+    <!-- subscription form as above -->
+    <!-- social & contact row -->
+<p style="font-size:0.85rem; margin-top:1rem; color:#98a4b6;">Please do not hesitate to contact us on our social media platform <br> Either for uploading, donations, complaints, advices, supprts, simply anything you could have, The Levonal appreciates it highly <br><strong>Thanks you!!</strong>We will answer in 2-3 business days</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; margin: 2rem 0;">
+      <a href="https://facebook.com/Levonalapps" target="_blank" style="color:white; text-decoration:none;">
+        <i class="fab fa-facebook"></i> Levonal apps
+      </a>
+      <a href="https://instagram.com/Levonal_Apps325" target="_blank" style="color:white; text-decoration:none;">
+        <i class="fab fa-instagram"></i> Levonal_Apps325
+      </a>
+      <a href="https://wa.me/26663056967" target="_blank" style="color:white; text-decoration:none;">
+        <i class="fab fa-whatsapp"></i> +266 63056967
+      </a>
+      <a href="tel:+26663086459" style="color:white; text-decoration:none;">
+        <i class="fas fa-phone"></i> +266 63086459
+      </a>
+      <a href="mailto:levonalapps@yahoo.com" style="color:white; text-decoration:none;">
+        <i class="fas fa-envelope"></i> levonalapps@yahoo.com
+      </a>
+    </div>
+    <!-- existing footer links -->
+  </div>
+</div>
+
+ <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="terms.html">Terms of use</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="developer-agreement.html">Developer Agreement</a>
+        <a href="takedown.html">Takedown</a>
+        <a href="admin.html">Admin</a>
+        <a href="donation.html">Donate</a> 
+      </div>
+      <p style="text-align: center; margin-top: 2rem;">© 2026 Levonal – distribution platform for open & approved apps. No pirated content.</p>
+    </div>
+  </footer>
+  <script>
+  document.getElementById('subscribeForm')?.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const email = document.getElementById('subEmail').value.trim();
+  const msgDiv = document.getElementById('subMessage');
+  try {
+    const res = await fetch('/api/subscribe', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      credentials: 'include',
+      body: JSON.stringify({email})
+    });
+    const data = await res.json();
+    if (res.ok) {
+      msgDiv.style.color = '#86efac';
+      msgDiv.innerText = '✅ Subscribed! Please check your email to confirm.';
+      document.getElementById('subEmail').value = '';
+    } else {
+      msgDiv.style.color = '#fca5a5';
+      msgDiv.innerText = '❌ ' + (data.error || 'Subscription failed.');
+    }
+  } catch (err) {
+    msgDiv.innerText = 'Error connecting to server.';
+  }
+});
+</script>
+  </body>
+  </html>
+  

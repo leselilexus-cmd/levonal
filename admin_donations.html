@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<link rel="stylesheet" href="admin.css">
+
+<style>
+  .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+  button { padding: 5px 10px; background: #2563eb; color: white; border: none; border-radius: 5px; cursor: pointer; }
+</style>
+
+<body>
+  <div class="navbar">    
+    <div class="container nav-container">
+      <span class="logo">LevonalApps</span>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="upload.html">Upload</a>
+        <a href="developer.html">developer</a>
+        <a href="admin.html">Admin</a>
+        <a href="sign-in.html" class="btn btn-primary">Sign in</a>
+      </div>
+    </div>
+</div>
+
+  <div class="container">
+    <h1>Donation Approvals</h1>
+    <table id="donationsTable">
+      <thead>
+        <tr><th>ID</th><th>User</th><th>Amount</th><th>Proof</th><th>Date</th><th>Action</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="footer">
+  <div class="container">
+    <!-- subscription form as above -->
+    <!-- social & contact row -->
+<p style="font-size:0.85rem; margin-top:1rem; color:#9da8b8;">Please do not hesitate to contact us on our social media platform <br> Either for uploading, donations, complaints, advices, supprts, simply anything you could have, The Levonal appreciates it highly <br><strong>Thanks you!!</strong>We will answer in 2-3 business days</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; margin: 2rem 0;">
+      <a href="https://facebook.com/Levonalapps" target="_blank" style="color:white; text-decoration:none;">
+        <i class="fab fa-facebook"></i> Levonal apps
+      </a>
+      <a href="https://instagram.com/Levonal_Apps325" target="_blank" style="color:white; text-decoration:none;">
+        <i class="fab fa-instagram"></i> Levonal_Apps325
+      </a>
+      <a href="https://wa.me/26663056967" target="_blank" style="color:white; text-decoration:none;">
+        <i class="fab fa-whatsapp"></i> +266 63056967
+      </a>
+      <a href="tel:+26663086459" style="color:white; text-decoration:none;">
+        <i class="fas fa-phone"></i> +266 63086459
+      </a>
+      <a href="mailto:levonalapps@yahoo.com" style="color:white; text-decoration:none;">
+        <i class="fas fa-envelope"></i> levonalapps@yahoo.com
+      </a>
+    </div>
+    <!-- existing footer links -->
+  </div>
+</div>
+
+  <script>
+    async function loadDonations() {
+      const res = await fetch('/api/admin/donations?status=pending', { credentials: 'include' });
+      const donations = await res.json();
+      const tbody = document.querySelector('#donationsTable tbody');
+      tbody.innerHTML = donations.map(d => `
+        <tr>
+          <td>${d.id}</td>
+          <td>${d.user_id || 'anonymous'}</td>
+          <td>${d.amount} ${d.currency}</td>
+          <td><a href="${d.proof_file}" target="_blank">View proof</a></td>
+          <td>${new Date(d.created_at).toLocaleDateString()}</td>
+          <td><button onclick="confirmDonation(${d.id})">Confirm</button></td>
+        </tr>
+      `).join('');
+    }
+
+    async function confirmDonation(id) {
+      await fetch(`/api/admin/donation/${id}/confirm`, { method: 'POST', credentials: 'include' });
+      loadDonations();
+    }
+
+    loadDonations();
+  </script>
+</body>
+</html>

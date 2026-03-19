@@ -1,0 +1,39 @@
+# Core Flask
+Flask==2.3.3
+Werkzeug==2.3.7
+
+# Database
+Flask-SQLAlchemy==3.1.1
+psycopg2-binary==2.9.9          # PostgreSQL adapter (for production)
+# SQLite is built-in, no extra package needed
+
+# Authentication & sessions
+Flask-Login==0.6.2
+Flask-Session==0.5.0             # For Redis-backed sessions (optional)
+redis==5.0.1                      # Redis client
+
+# Security
+Flask-Limiter==3.5.0              # Rate limiting
+Flask-Talisman==1.0.0             # Security headers
+Flask-WTF==1.2.1                   # CSRF protection
+WTForms==3.1.0                     # Needed by Flask-WTF
+bleach==6.1.0                      # Sanitize user input
+python-magic==0.4.27               # MIME type detection (file upload)
+pyclamd==0.4.0                      # ClamAV virus scanning (optional)
+boto3==1.34.23                      # AWS S3 integration (optional)
+
+# Environment variables
+python-dotenv==1.0.0
+
+# CORS
+Flask-CORS==4.0.1
+
+# Production server
+gunicorn==21.2.0
+
+# Monitoring & logging (optional but recommended)
+prometheus-flask-exporter==0.23.0  # For Prometheus metrics
+
+Pillow==10.1.0
+PyPDF2==3.0.1
+pytesseract==0.3.10   # optional, requires tesseract-ocr installed

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LevonalApps · secure app upload</title>
+  <!-- Font Awesome & Google Font -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="upload.css">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAaZJREFUWEftlrFNw0AARZ9NEAXNAEgMgQo6CmiYADEBYQJgAjYImAA6RogJYAPKdHQCYAI6oEICkSjk7G9Jjs/JiR2nSPGVfOe77/+9+3+48T81/jdJTAHcBYC1Z4a01iQiIrXWPq31Nuf8yVr7nHM+z/NjrfWeUvrCGM97rbXfKaXHWuuHECLnPJVSPmitJcbYAPiHm5bWGgBSSgDwAgA5ZwB4A4BzTgDwAQCU0h0R7QHAWjtYa08AEEJYAHDOYYx5J6JjjPGdUjoCwBjjY4zxaK0dY4znWmuPMQYAfoyIiMgY4wFgrbUjIi8iulFKt1rrJ2vtA8ZYm1L6iTG+YIxPKSUA8I8x5hUA1tprrTUR+Rjjg1K6Oee8s9Y+5ZxvAOCcF0R0A4B1zvmJUnqY5/kHAHxrfQCAiL4opcd5nl8B4BhjXGOMZ4wxtNYeY4wPAHDOuVhrhzHmhYheKKW3Oec7a+0tAJzzcoyxb4zxbq31nPOFiF6J6I0x3gPAWvsEABH9EkK85Zx7jPFqrfWY84mIXjDGp5zzPWPMxxj7GGM/xhhwzr2U0qOU7o0xPgDgnH0i8tZaY4yHmPMREW3H2P8N/wFp7ZZB5ZQe5AAAAABJRU5ErkJggg==">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- navbar -->
+  <div class="navbar">
+    <div class="container nav-container">
+      <span class="logo">levonalApps</span>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="upload.html">Upload</a>
+        <a href="developer.html">Developer</a>
+        <a href="admin.html">Admin</a>
+        <a href="sign-in.html" class="btn btn-primary">Sign in</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- upload section with security check -->
+    <h2 class="section-title"><i class="fas fa-upload"></i> upload your app</h2>
+    <div class="upload-form">
+      <div class="form-group">
+        <label>App name</label>
+        <input type="text" id="appName" placeholder="e.g. Calculator Plus">
+      </div>
+      <div class="form-group">
+        <label>Short description</label>
+        <textarea id="appDesc" rows="2">Powerful open-source tool</textarea>
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="appCategory">
+          <option>Tools</option>
+          <option>Games</option>
+          <option>Multimedia</option>
+          <option>Productivity</option>
+          <option>Social Media</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>App file (.apk, .exe, .zip)</label>
+        <input type="file" id="appFile" accept=".apk,.exe,.zip,.msi,.deb">
+      </div>
+
+      <!-- security scan section (dynamic) -->
+      <div class="scan-area" id="scanArea" style="display: none;">
+        <div class="scan-status">
+          <i class="fas fa-shield-alt" style="color:#2563eb; font-size:1.5rem;"></i>
+          <span id="scanStatusText">Ready to scan</span>
+          <div class="progress-bar"><div class="progress-fill" id="scanProgress"></div></div>
+        </div>
+        <div id="scanResultMessage" class="scan-result" style="display: none;"></div>
+      </div>
+
+      <div style="display: flex; gap: 1rem; align-items: center; margin: 1rem 0;">
+        <button class="btn btn-outline" id="scanBtn" onclick="runSecurityScan()">🔍 Run security scan</button>
+        <span id="scanIndicator" style="color:#64748b;"></span>
+      </div>
+
+      <!-- developer agreement checkbox -->
+      <div class="checkbox-group">
+        <input type="checkbox" id="devAgree" checked>
+        <label for="devAgree" style="font-weight:400;">☑️ I confirm I own this app or have permission to distribute it. (<strong>developer agreement</strong>)</label>
+      </div>
+
+      <button class="btn btn-primary" id="submitBtn" style="width:100%; padding:1rem;" disabled>submit for review</button>
+      <p style="font-size:0.85rem; margin-top:1rem; color:#64748b;">Apps go to pending — moderation within 24h. No auto-publish.</p>
+    </div>
+
+    <!-- quick legal links -->
+    <section style="margin: 3rem 0;">
+      <h2 class="section-title"><i class="fas fa-scale-balanced"></i> legal & policies</h2>
+      <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+        <a href="terms.html">terms of service</a> <span>·</span>
+        <a href="developer-agreement.html">developer agreement</a> <span>·</span>
+        <a href="privacy.html">privacy policy</a> <span>·</span>
+        <a href="takedown.html">DMCA takedown</a>
+      </div>
+    </section>
+  </main>
+
+<div class="footer">
+  <div class="container">
+     <p style="font-size:0.85rem; margin-top:1rem; color:#9ca9bb;">Please do not hesitate to contact us on our social media platform <br> Either for uploading, donations, complaints, advices, supprts, simply anything you could have, The Levonal appreciates it highly <br><strong>Thanks you!!</strong>We will answer in 2-3 business days</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; margin: 2rem 0;">
+      <a href="https://facebook.com/Levonalapps" target="_blank" style="color:white; text-decoration:none;">
+        <i class="fab fa-facebook"></i> The Levonal325
+      </a>
+      <a href="https://instagram.com/Levonal_Apps325" target="_blank" style="color:white; text-decoration:none;">
+        <i class="fab fa-instagram"></i> The_Levonal325
+      </a>
+      <a href="https://wa.me/26663056967" target="_blank" style="color:white; text-decoration:none;">
+        <i class="fab fa-whatsapp"></i> +266 63056967
+      </a>
+      <a href="tel:+26663086459" style="color:white; text-decoration:none;">
+        <i class="fas fa-phone"></i> +266 63086459
+      </a>
+      <a href="mailto:levonalapps@yahoo.com" style="color:white; text-decoration:none;">
+        <i class="fas fa-envelope"></i> Thelevonal325@yahoo.com
+      </a>
+    </div>
+    <!-- existing footer links -->
+  </div>
+</div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="terms.html">Terms of use</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="developer-agreement.html">Developer Agreement</a>
+        <a href="takedown.html">Takedown</a>
+        <a href="admin.html">Admin</a>
+        <a href="donation.html">Donate</a>
+      </div>
+      <p style="text-align: center; margin-top: 2rem;">© 2026 Levonal – distribution platform for open & approved apps. No pirated content.</p>
+    </div>
+  </footer>
+
+  
+  <!-- floating DMCA badge -->
+  <div style="position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: white; padding: 0.6rem 1.2rem; border-radius: 60px; font-size: 0.8rem; box-shadow: 0 5px 20px black; z-index: 60;">
+    ⚖️ DMCA safe harbor
+  </div>
+<script> 
+    fetch('/api/apps/latest')
+  .then(response => response.json())
+  .then(data => {
+    // update the DOM with the apps
+    console.log(data);
+  });
+     fetch('/api/developer/myapps', {
+  credentials: 'include'  // sends session cookies
+})
+  </script>
+  <script src ="upscript.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "name": "LevonalApps",
+  "short_name": "Levonal",
+  "description": "Safe app discovery platform",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "keywords": ["app store", "security", "flask"],
+  "author": "Your Name",
+  "license": "MIT",
+  "main": "index.js",
+  "scripts": {
+    "start": "python app.py",
+    "dev": "concurrently \"python app.py\" \"live-server --port=5500\"",
+    "lint": "eslint .",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0",
+    "eslint": "^8.56.0",
+    "live-server": "^1.2.2"
+  },
+  "icons": [
+  {
+    "src": "/favicon.ico",
+    "sizes": "64x64",
+    "type": "image/x-icon"
+  },
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
